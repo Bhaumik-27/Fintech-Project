@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="welcome-title">Expense Tracker</h1>
+<p class="welcome-text">Track your daily expenses and savings to improve your financial health.</p>
+
+<div class="card">
+    <h3 class="card-title">Add New Expense Record</h3>
+    <form id="expense-form" method="POST" action="{{ url_for('add_expense') }}">
+        <div class="form-group">
+            <label for="date">Date</label>
+            <input type="date" class="form-control" id="date" name="date" required>
+        </div>
+        <div class="form-group">
+            <label for="savings">Current Savings (₹)</label>
+            <input type="number" class="form-control" id="savings" name="savings" min="0" required>
+        </div>
+        <div class="form-group">
+            <label for="pocket-money">Pocket Money (₹)</label>
+            <input type="number" class="form-control" id="pocket-money" name="pocket_money" min="0">
+        </div>
+        <div class="form-group">
+            <label for="monthly-salary">Monthly Salary (₹)</label>
+            <input type="number" class="form-control" id="monthly-salary" name="monthly_salary" min="0">
+        </div>
+        <div class="form-group">
+            <label for="daily-expense">Daily Expense (₹)</label>
+            <input type="number" class="form-control" id="daily-expense" name="daily_expense" min="0" required>
+        </div>
+        <div class="form-group">
+            <label for="daily-saving">Daily Saving (₹)</label>
+            <input type="number" class="form-control" id="daily-saving" name="daily_saving" min="0" required>
+        </div>
+        <button type="submit" class="btn">Save Record</button>
+    </form>
+</div>
+
+<div class="card">
+    <h3 class="card-title">Your Expense History</h3>
+    
+    {% if expenses %}
+        <div class="expense-table-container">
+            <table class="expense-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Savings (₹)</th>
+                        <th>Pocket Money (₹)</th>
+                        <th>Monthly Salary (₹)</th>
+                        <th>Daily Expense (₹)</th>
+                        <th>Daily Saving (₹)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for expense in expenses %}
+                    <tr>
+                        <td>{{ expense[0] }}</td>
+                        <td>{{ expense[1] }}</td>
+                        <td>{{ expense[2] }}</td>
+                        <td>{{ expense[3] }}</td>
+                        <td>{{ expense[4] }}</td>
+                        <td>{{ expense[5] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>No expense records found. Add your first record to start tracking!</p>
+    {% endif %}
+</div>
+
+<div class="welcome-section">
+    <a href="{{ url_for('welcome') }}" class="btn">Back to Main Page</a>
+</div>
+{% endblock %}

@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="welcome-title">Financial Learning Center</h1>
+<p class="welcome-text">Expand your financial knowledge with our comprehensive learning resources and test your understanding with quizzes.</p>
+
+<div class="grid">
+    <div class="card topic-card">
+        <h3 class="card-title">Budgeting Basics</h3>
+        <p class="card-content">Learn how to create and maintain a budget that works for your lifestyle.</p>
+        <div class="progress-container">
+            <div class="progress-bar" data-progress="{{ learning_progress[0][1] if learning_progress else 0 }}"></div>
+        </div>
+        <p>Progress: {{ learning_progress[0][1] if learning_progress else 0 }}%</p>
+        
+        <div class="topic-content">
+            <h4>What is Budgeting?</h4>
+            <p>Budgeting is the process of creating a plan to spend your money. This spending plan is called a budget. Creating this plan allows you to determine in advance whether you will have enough money to do the things you need to do or would like to do.</p>
+            
+            <h4>Why Budget?</h4>
+            <p>Budgeting helps you:</p>
+            <ul>
+                <li>Stay focused on your financial goals</li>
+                <li>Ensure you don't spend money you don't have</li>
+                <li>Prepare for emergencies</li>
+                <li>Identify wasteful expenditure</li>
+                <li>Plan for big expenses</li>
+            </ul>
+            
+            <h4>How to Create a Budget</h4>
+            <p>Follow these steps to create an effective budget:</p>
+            <ol>
+                <li>Calculate your net income</li>
+                <li>Track your spending</li>
+                <li>Set realistic goals</li>
+                <li>Plan your budget</li>
+                <li>Adjust your habits if necessary</li>
+                <li>Review your budget regularly</li>
+            </ol>
+            
+            <form class="quiz-form">
+                <h4>Quick Quiz</h4>
+                <div class="quiz-question">
+                    <p>What is the main purpose of budgeting?</p>
+                    <label><input type="radio" name="q1" value="wrong"> To restrict your spending completely</label><br>
+                    <label><input type="radio" name="q1" value="correct"> To plan how to spend your money effectively</label><br>
+                    <label><input type="radio" name="q1" value="wrong"> To impress others with your financial knowledge</label><br>
+                </div>
+                
+                <div class="quiz-question">
+                    <p>Which of the following is NOT a step in creating a budget?</p>
+                    <label><input type="radio" name="q2" value="wrong"> Calculate your net income</label><br>
+                    <label><input type="radio" name="q2" value="wrong"> Track your spending</label><br>
+                    <label><input type="radio" name="q2" value="correct"> Invest in high-risk stocks</label><br>
+                </div>
+                
+                <div class="quiz-question">
+                    <p>How often should you review your budget?</p>
+                    <label><input type="radio" name="q3" value="wrong"> Once a year</label><br>
+                    <label><input type="radio" name="q3" value="correct"> Regularly (monthly or quarterly)</label><br>
+                    <label><input type="radio" name="q3" value="wrong"> Never, once it's set it's permanent</label><br>
+                </div>
+                
+                <button type="submit" class="btn">Check Answers</button>
+                <div class="quiz-result" style="display: none;"></div>
+                
+                <input type="hidden" name="topic" value="Budgeting">
+                <input type="hidden" name="score" value="0">
+                <button type="submit" class="btn submit-score" style="display: none;">Save Score</button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="card topic-card">
+        <h3 class="card-title">Investing for Beginners</h3>
+        <p class="card-content">Understand the basics of investing and different investment options.</p>
+        <div class="progress-container">
+            <div class="progress-bar" data-progress="{{ learning_progress[1][1] if learning_progress|length > 1 else 0 }}"></div>
+        </div>
+        <p>Progress: {{ learning_progress[1][1] if learning_progress|length > 1 else 0 }}%</p>
+        
+        <div class="topic-content">
+            <h4>What is Investing?</h4>
+            <p>Investing is the act of allocating resources, usually money, with the expectation of generating an income or profit. You can invest in many types of assets with the goal of growing your money over time.</p>
+            
+            <h4>Common Investment Types</h4>
+            <ul>
+                <li><strong>Stocks:</strong> Ownership shares in a company</li>
+                <li><strong>Bonds:</strong> Loans to a company or government</li>
+                <li><strong>Mutual Funds:</strong> Pooled investments managed by professionals</li>
+                <li><strong>Real Estate:</strong> Property and land investments</li>
+                <li><strong>Fixed Deposits:</strong> Time deposits with banks</li>
+            </ul>
+            
+            <h4>Investment Principles</h4>
+            <ol>
+                <li>Start early to benefit from compound interest</li>
+                <li>Diversify your investments to reduce risk</li>
+                <li>Invest regularly through market ups and downs</li>
+                <li>Keep a long-term perspective</li>
+                <li>Understand your risk tolerance</li>
+            </ol>
+            
+            <form class="quiz-form">
+                <h4>Quick Quiz</h4>
+                <div class="quiz-question">
+                    <p>What is diversification in investing?</p>
+                    <label><input type="radio" name="q1" value="correct"> Spreading investments across different asset types to reduce risk</label><br>
+                    <label><input type="radio" name="q1" value="wrong"> Investing all your money in one promising stock</label><br>
+                    <label><input type="radio" name="q1" value="wrong"> Changing your investment strategy frequently</label><br>
+                </div>
+                
+                <div class="quiz-question">
+                    <p>Which investment typically has the highest long-term returns but also higher risk?</p>
+                    <label><input type="radio" name="q2" value="wrong"> Government bonds</label><br>
+                    <label><input type="radio" name="q2" value="correct"> Stocks</label><br>
+                    <label><input type="radio" name="q2" value="wrong"> Fixed deposits</label><br>
+                </div>
+                
+                <div class="quiz-question">
+                    <p>What is compound interest?</p>
+                    <label><input type="radio" name="q3" value="wrong"> Interest paid only on the principal amount</label><br>
+                    <label><input type="radio" name="q3" value="wrong"> A fixed interest rate that never changes</label><br>
+                    <label><input type="radio" name="q3" value="correct"> Interest earned on both principal and accumulated interest</label><br>
+                </div>
+                
+                <button type="submit" class="btn">Check Answers</button>
+                <div class="quiz-result" style="display: none;"></div>
+                
+                <input type="hidden" name="topic" value="Investing">
+                <input type="hidden" name="score" value="0">
+                <button type="submit" class="btn submit-score" style="display: none;">Save Score</button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="card topic-card">
+        <h3 class="card-title">Saving Strategies</h3>
+        <p class="card-content">Discover effective strategies to save money and build your financial security.</p>
+        <div class="progress-container">
+            <div class="progress-bar" data-progress="{{ learning_progress[2][1] if learning_progress|length > 2 else 0 }}"></div>
+        </div>
+        <p>Progress: {{ learning_progress[2][1] if learning_progress|length > 2 else 0 }}%</p>
+        
+        <div class="topic-content">
+            <h4>The Importance of Saving</h4>
+            <p>Saving money is one of the most important aspects of building wealth and having a secure financial foundation. It creates a safety net for unexpected expenses and helps you achieve your financial goals.</p>
+            
+            <h4>Effective Saving Strategies</h4>
+            <ul>
+                <li><strong>50/30/20 Rule:</strong> Allocate 50% of income to needs, 30% to wants, and 20% to savings</li>
+                <li><strong>Automatic Savings:</strong> Set up automatic transfers to your savings account</li>
+                <li><strong>Emergency Fund:</strong> Build a fund covering 3-6 months of expenses</li>
+                <li><strong>Save Windfalls:</strong> Save unexpected money like tax refunds or bonuses</li>
+                <li><strong>Cut Unnecessary Expenses:</strong> Identify and reduce non-essential spending</li>
+            </ul>
+            
+            <form class="quiz-form">
+                <h4>Quick Quiz</h4>
+                <div class="quiz-question">
+                    <p>How much should an emergency fund ideally cover?</p>
+                    <label><input type="radio" name="q1" value="wrong"> 1 week of expenses</label><br>
+                    <label><input type="radio" name="q1" value="correct"> 3-6 months of expenses</label><br>
+                    <label><input type="radio" name="q1" value="wrong"> 10 years of expenses</label><br>
+                </div>
+                
+                <div class="quiz-question">
+                    <p>What is the 50/30/20 rule?</p>
+                    <label><input type="radio" name="q2" value="correct"> 50% needs, 30% wants, 20% savings</label><br>
+                    <label><input type="radio" name="q2" value="wrong"> 50% savings, 30% needs, 20% wants</label><br>
+                    <label><input type="radio" name="q2" value="wrong"> 50% wants, 30% savings, 20% needs</label><br>
+                </div>
+                
+                <div class="quiz-question">
+                    <p>Which saving strategy is most effective for consistent saving?</p>
+                    <label><input type="radio" name="q3" value="wrong"> Saving whatever is left at month-end</label><br>
+                    <label><input type="radio" name="q3" value="correct"> Setting up automatic transfers to savings</label><br>
+                    <label><input type="radio" name="q3" value="wrong"> Keeping all money in a checking account</label><br>
+                </div>
+                
+                <button type="submit" class="btn">Check Answers</button>
+                <div class="quiz-result" style="display: none;"></div>
+                
+                <input type="hidden" name="topic" value="Saving">
+                <input type="hidden" name="score" value="0">
+                <button type="submit" class="btn submit-score" style="display: none;">Save Score</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="welcome-section">
+    <a href="{{ url_for('welcome') }}" class="btn">Back to Main Page</a>
+</div>
+{% endblock %}

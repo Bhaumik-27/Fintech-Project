@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1 class="welcome-title">Financial Challenges</h1>
+<p class="welcome-text">Challenge yourself to save money for your goals and track your progress.</p>
+
+<div class="card">
+    <h3 class="card-title">Create a New Challenge</h3>
+    <form id="challenge-form" method="POST" action="{{ url_for('add_challenge') }}" class="challenge-form">
+        <div class="form-group">
+            <label for="challenge-type">Challenge Type</label>
+            <select class="form-control" id="challenge-type" name="challenge_type" required>
+                <option value="">Select a challenge type</option>
+                <option value="Emergency Fund">Emergency Fund</option>
+                <option value="Dream Purchase">Dream Purchase</option>
+                <option value="Wishlist Item">Wishlist Item</option>
+                <option value="Debt Repayment">Debt Repayment</option>
+                <option value="Vacation">Vacation</option>
+                <option value="Education">Education</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="goal-amount">Goal Amount (₹)</label>
+            <input type="number" class="form-control" id="goal-amount" name="goal_amount" min="1" required>
+        </div>
+        <button type="submit" class="btn">Start Challenge</button>
+    </form>
+</div>
+
+<div class="challenge-list">
+    <h3 class="card-title">Your Active Challenges</h3>
+    
+    {% if challenges %}
+        {% for challenge in challenges %}
+            <div class="card challenge-item {% if challenge[4] %}challenge-completed{% endif %}">
+                <div>
+                    <h4>{{ challenge[1] }}</h4>
+                    <p>Goal: ₹{{ challenge[2] }}</p>
+                    <p>Current: ₹{{ challenge[3] }}</p>
+                    <div class="progress-container">
+                        <div class="progress-bar" data-progress="{{ (challenge[3] / challenge[2] * 100)|round|int if challenge[2] > 0 else 0 }}"></div>
+                    </div>
+                    <p>Progress: {{ (challenge[3] / challenge[2] * 100)|round|int if challenge[2] > 0 else 0 }}%</p>
+                    {% if challenge[4] %}
+                        <span class="rewards-badge">Completed! +100 points</span>
+                    {% endif %}
+                </div>
+                
+                {% if not challenge[4] %}
+                <div>
+                    <form method="POST" action="{{ url_for('update_challenge') }}" class="update-challenge-form">
+                        <input type="hidden" name="challenge_id" value="{{ challenge[0] }}">
+                        <div class="form-group">
+                            <label for="current-amount-{{ challenge[0] }}">Update Amount (₹)</label>
+                            <input type="number" class="form-control current-amount" id="current-amount-{{ challenge[0] }}" name="current_amount" value="{{ challenge[3] }}" min="0" required>
+                        </div>
+                        <span class="goal-amount" style="display: none;">{{ challenge[2] }}</span>
+                        <button type="submit" class="btn">Update</button>
+                    </form>
+                </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="card">
+            <p>You don't have any active challenges yet. Create one to get started!</p>
+        </div>
+    {% endif %}
+</div>
+
+<div class="welcome-section">
+    <a href="{{ url_for('welcome') }}" class="btn">Back to Main Page</a>
+</div>
+{% endblock %}

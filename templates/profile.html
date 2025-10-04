@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="profile-header">
+    <div class="profile-avatar">
+        {{ user[0][0] | upper }}
+    </div>
+    <div class="profile-info">
+        <h2>{{ user[0] }} {{ user[1] }}</h2>
+        <p>{{ user[2] }}</p>
+        <div class="rewards-badge">{{ user[3] }} Reward Points</div>
+    </div>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <h3 class="card-title">Completed Challenges</h3>
+        {% if completed_challenges %}
+            <ul>
+                {% for challenge in completed_challenges %}
+                    <li>{{ challenge[0] }} - ₹{{ challenge[1] }}</li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No completed challenges yet. Keep going!</p>
+        {% endif %}
+    </div>
+    
+    <div class="card">
+        <h3 class="card-title">Learning Progress</h3>
+        {% if learning_progress %}
+            {% for topic in learning_progress %}
+                <div>
+                    <h4>{{ topic[0] }}</h4>
+                    <div class="progress-container">
+                        <div class="progress-bar" data-progress="{{ topic[1] }}"></div>
+                    </div>
+                    <p>Progress: {{ topic[1] }}% | Quiz Score: {{ topic[2] }}/3</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No learning progress yet. Start learning!</p>
+        {% endif %}
+    </div>
+    
+    <div class="card">
+        <h3 class="card-title">Financial Summary</h3>
+        {% if expense %}
+            <div class="summary-card">
+                <p>Current Savings</p>
+                <div class="summary-value">₹{{ expense[0] }}</div>
+            </div>
+            <div class="summary-card">
+                <p>Latest Daily Saving</p>
+                <div class="summary-value">₹{{ expense[1] }}</div>
+            </div>
+        {% else %}
+            <p>No financial data available. Start tracking your expenses!</p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="welcome-section">
+    <a href="{{ url_for('welcome') }}" class="btn">Back to Main Page</a>
+</div>
+{% endblock %}

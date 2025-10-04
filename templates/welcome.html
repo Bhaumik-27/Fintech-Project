@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="welcome-section">
+    <h1 class="welcome-title">Welcome to Finzee, {{ name }}!</h1>
+    <p class="welcome-text">
+        Finzee is your trusted partner in financial literacy. We're dedicated to helping you understand, manage, and grow your finances through education, challenges, and practical tools.
+    </p>
+    
+    <div class="grid">
+        <div class="card">
+            <h3 class="card-title">Learn</h3>
+            <p class="card-content">Explore our comprehensive financial education resources and test your knowledge with quizzes.</p>
+            <a href="{{ url_for('learn') }}" class="btn">Start Learning</a>
+        </div>
+        
+        <div class="card">
+            <h3 class="card-title">Challenge Yourself</h3>
+            <p class="card-content">Set financial goals and track your progress to build better money habits.</p>
+            <a href="{{ url_for('challenge') }}" class="btn">Take a Challenge</a>
+        </div>
+        
+        <div class="card">
+            <h3 class="card-title">Track Expenses</h3>
+            <p class="card-content">Monitor your daily expenses and savings to stay on top of your financial health.</p>
+            <a href="{{ url_for('expense') }}" class="btn">Track Now</a>
+        </div>
+    </div>
+    
+    <div class="welcome-features">
+        <h2>Why Choose Finzee?</h2>
+        <div class="grid">
+            <div class="card">
+                <h3 class="card-title">Expert Content</h3>
+                <p class="card-content">Our financial education materials are created by industry experts to ensure accuracy and relevance.</p>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title">Personalized Experience</h3>
+                <p class="card-content">Track your progress and get recommendations tailored to your financial goals and knowledge level.</p>
+            </div>
+            
+            <div class="card">
+                <h3 class="card-title">Rewarding System</h3>
+                <p class="card-content">Earn rewards as you complete challenges and quizzes to stay motivated on your financial journey.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
